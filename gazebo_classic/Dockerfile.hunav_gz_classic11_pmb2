@@ -96,17 +96,15 @@ ENV RMW_IMPLEMENTATION=rmw_cyclonedds_cpp
 # Create workspace
 RUN mkdir -p pmb2_ws/src 
 
-# get pmb2 packages
-WORKDIR /home/pmb2_ws/src
-#RUN vcs import --input https://raw.githubusercontent.com/pal-robotics/pmb2_tutorials/humble-devel/pmb2_public.repos src
-RUN git clone -b humble-devel https://github.com/pal-robotics/urdf_test.git
-RUN git clone -b master https://github.com/pal-robotics/launch_pal.git
-RUN git clone -b humble-devel https://github.com/pal-robotics/pal_gazebo_worlds.git
-RUN git clone -b humble-devel https://github.com/pal-robotics/pal_navigation_cfg_public.git
-# take pmb2_robot from UPO's fork
-RUN git clone -b humble-devel https://github.com/robotics-upo/pmb2_robot.git
+# get PAL public robot packages
+WORKDIR /home/pmb2_ws
+RUN vcs import --input https://raw.githubusercontent.com/pal-robotics/tiago_tutorials/humble-devel/tiago_public.repos --skip-existing src
 
-RUN git clone -b humble-devel https://github.com/pal-robotics/pmb2_navigation.git
+# keep using the UPO fork for PMB2 integration
+WORKDIR /home/pmb2_ws/src
+# take pmb2_robot from UPO's fork
+RUN rm -rf pmb2_robot && git clone -b humble-devel https://github.com/robotics-upo/pmb2_robot.git
+
 RUN git clone -b humble-devel https://github.com/pal-robotics/pmb2_simulation.git
 
 
@@ -147,6 +145,9 @@ RUN git clone -b humble https://github.com/BehaviorTree/BehaviorTree.ROS2.git
 
 # compile the workspace
 WORKDIR /home/pmb2_ws/
+RUN rosdep init || true
+RUN rosdep update
+RUN apt-get update && source /opt/ros/humble/setup.bash && rosdep install --from-paths src -y --ignore-src --rosdistro humble
 # source the ROS 2 environment and compile the workspace
 RUN source /opt/ros/humble/setup.bash && colcon build --symlink-install
 

@@ -1,0 +1,26 @@
+robot_info_publisher:
+  ros__parameters:
+    robot_type: tiago
+    number_of_computers: 1
+    number_of_arms: 1
+    has_screen: False
+    arm_type: "tiago-arm"
+    arm_motor_model: "parker"
+    end_effector: pal-gripper
+    ft_sensor: schunk-ft
+    laser_model: sick-561
+    serial_number_laser_0: "'22411388'"
+    serial_number_laser_1: "'22410338'"
+    camera_model: orbbec-astra
+    advanced_navigation: True
+    wheel_model: moog
+    base_type: omni_base
+    wrist_model: wrist-2017
+    has_dock: True
+    power_board_model: PB25_Lite
+    serial_number: 101
+    system_info:
+      processor_type: i7
+      ram_size: 16 GB
+      storage_size: 512 GB
+      motherboard_model: imb-1222

@@ -157,3 +157,8 @@ ros2 launch carter_navigation carter_navigation.launch.py \
 > - `office.yaml` for office scenario
 
 This will launch the Nav2 stack with the appropriate map and navigation parameters for your selected environment.
+
+
+# control robot
+
+docker exec -it hunavsim_pmb2 bash -lc 'source /opt/ros/humble/setup.bash && ros2 run teleop_twist_keyboard teleop_twist_keyboard --ros-args -r cmd_vel:=/cmd_vel'

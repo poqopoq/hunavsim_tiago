@@ -9,6 +9,16 @@ echo -e "\e[36m_-⁻-_-⁻-_-⁻-_-⁻-_-⁻-_-⁻-_-⁻-_-⁻-_-⁻-__-⁻-_-�
 source /opt/ros/humble/setup.bash
 source /home/pmb2_ws/install/setup.bash
 source /usr/share/gazebo/setup.sh
+
+fix_runtime_permissions() {
+    find /home/hunav_gz_classic_ws/install -type l -path '*/lib/*/*' | while read -r install_target; do
+        target_path=$(readlink -f "$install_target")
+        if [ -f "$target_path" ] && [ ! -x "$target_path" ]; then
+            chmod +x "$target_path"
+        fi
+    done
+}
+
 error=false
 # Compile the workspace
 echo "Compiling the workspace..."
@@ -19,6 +29,7 @@ if ! colcon build --symlink-install; then
     exec bash
     exit 1
 fi
+fix_runtime_permissions
 
 # source the workspace
 source /home/hunav_gz_classic_ws/install/setup.bash
@@ -86,6 +97,7 @@ while true; do
                 exec bash
                 exit 1
             fi
+            fix_runtime_permissions
         elif [ "$opt" -eq "$compile_option" ]; then
             # Compile the workspace
             echo "Compiling the workspace..."
@@ -93,6 +105,7 @@ while true; do
             if ! colcon build --symlink-install; then
                 echo "Error: the workspace compilation failed! "
             fi
+            fix_runtime_permissions
         elif [ "$opt" -eq "$exit_option" ]; then
             echo -e "\e[33mExiting container.\e[0m"
             exit 0

@@ -1,0 +1,14 @@
+# ROS2 workspace build artifacts
+build/
+install/
+log/
+
+# Video files
+*.mp4
+
+# macOS metadata
+.DS_Store
+
+# Python cache
+__pycache__/
+*.pyc
